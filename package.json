@@ -1,0 +1,33 @@
+{
+  "name": "@shukelabs/jq",
+  "version": "1.0.0",
+  "description": "The jq command for machines that can only install npm packages: official jq compiled to WebAssembly (via jq-wasm), no native binary.",
+  "keywords": ["jq", "json", "cli", "wasm", "webassembly"],
+  "license": "MIT",
+  "author": "shukebeta <weizhong2004@gmail.com>",
+  "homepage": "https://github.com/SHUKE-LABS/jq#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SHUKE-LABS/jq.git"
+  },
+  "bugs": "https://github.com/SHUKE-LABS/jq/issues",
+  "type": "module",
+  "bin": {
+    "jq": "bin/jq.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jq-wasm": "3.0.0-jq-1.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
