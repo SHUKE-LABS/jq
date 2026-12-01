@@ -16,7 +16,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
       - name: Tag matches package.json version
         run: |
           version="$(node -p 'require("./package.json").version')"
@@ -28,6 +27,5 @@ jobs:
       - run: npm test
         env:
           REQUIRE_NATIVE_JQ: '1'
+      # Trusted publishing (OIDC): no token. The NPM_TOKEN secret was deleted 2026-12-01.
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
